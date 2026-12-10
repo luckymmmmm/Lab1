@@ -1,0 +1,10 @@
+<UserControl x:Class="LanChat.Client.AvatarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Ellipse Fill="{DynamicResource AccentBrush}"/>
+        <TextBlock x:Name="InitialText" Foreground="White" FontWeight="Bold"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Ellipse x:Name="PhotoEllipse" Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

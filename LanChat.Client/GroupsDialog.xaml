@@ -1,0 +1,76 @@
+<Window x:Class="LanChat.Client.GroupsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:LanChat.Client"
+        Title="Групи" Width="460" Height="560" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI"
+        Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource BodyTextBrush}">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+    </Window.Resources>
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="{DynamicResource CardBrush}" CornerRadius="12" Padding="4" Margin="0,0,0,18">
+            <UniformGrid Columns="2">
+                <RadioButton x:Name="TabFind" Style="{StaticResource SegmentRadio}" GroupName="GroupTab" Content="Знайти групу" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabCreate" Style="{StaticResource SegmentRadio}" GroupName="GroupTab" Content="Створити групу" Checked="Tab_Checked"/>
+            </UniformGrid>
+        </Border>
+
+        <!-- Пошук і приєднання -->
+        <Grid x:Name="FindPanel" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBox x:Name="QueryBox" Tag="Назва групи" MaxLength="40" Margin="0,0,0,12" TextChanged="QueryBox_TextChanged"/>
+            <Grid Grid.Row="1">
+                <ListBox x:Name="GroupsList" Style="{StaticResource FlatList}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="10,9">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <local:AvatarView Width="40" Height="40" FontSize="17" Initial="{Binding Initial}"/>
+                                <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Info}" FontSize="12" Foreground="{DynamicResource MutedBrush}"
+                                               TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="2" Content="Приєднатись" Padding="12,7" FontSize="12" Click="Join_Click"
+                                        Visibility="{Binding CanJoin, Converter={StaticResource BoolVis}}"/>
+                                <TextBlock Grid.Column="2" Text="Ви в групі" FontSize="12" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource SuccessBrush}"
+                                           Visibility="{Binding IsMember, Converter={StaticResource BoolVis}}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                           TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" IsHitTestVisible="False" Visibility="Collapsed"/>
+            </Grid>
+        </Grid>
+
+        <!-- Створення -->
+        <StackPanel x:Name="CreatePanel" Grid.Row="1" Visibility="Collapsed">
+            <TextBlock Text="Назва групи" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,6"/>
+            <TextBox x:Name="GroupNameBox" Tag="Наприклад, Група 101" MaxLength="40" Margin="0,0,0,14"/>
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="12.5" Margin="0,0,0,18"
+                       Text="Будь-який користувач зможе знайти групу за назвою й приєднатись. Видалити групу зможете лише ви як її творець; решта учасників можуть із неї вийти."/>
+            <Button x:Name="CreateButton" Content="Створити групу" Height="44" Click="Create_Click"/>
+        </StackPanel>
+
+        <TextBlock x:Name="StatusText" Grid.Row="2" TextWrapping="Wrap" Foreground="{DynamicResource DangerBrush}" Margin="0,8,0,0"/>
+        <Button Grid.Row="3" Content="Закрити" Style="{StaticResource SecondaryButton}" IsCancel="True" Width="112"
+                HorizontalAlignment="Right" Margin="0,16,0,0"/>
+    </Grid>
+</Window>
